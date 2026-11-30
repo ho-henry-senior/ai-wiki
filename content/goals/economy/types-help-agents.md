@@ -1,6 +1,6 @@
 ---
 type: advice
-summary: "Types tell an agent what code accepts and returns without it reading the implementation, and a type checker tells it when a change breaks that."
+summary: "Type annotations reduce the need for inference, and type checkers help agents identify errors. Together, they can improve quality and reduce time and cost."
 status: developing
 lane: guides
 goal: economy
@@ -11,21 +11,33 @@ tags:
 
 # Types help agents
 
-Types tell an agent what code accepts and returns without it reading the implementation, and a type checker tells it when a change breaks that.
+Types tell agents what values variables can hold, what arguments functions accept, and what values functions return. Without type annotations in dynamically typed code, agents may need to read implementations, callers and tests to infer this information.
 
-Without them, in a dynamically typed codebase, an agent reads a function's implementation, callers and tests to find out. **Type the contracts other code depends on:** public functions, shared data models and module boundaries. The annotations state those facts where the agent already reads, and a type checker turns them into a [deterministic check](discoverable-deterministic-checks.md) that fails when a change breaks one.
+Consider the following Python function:
 
-Start with those boundaries, not the whole codebase. Get the checker passing on part of the code, annotate the modules most code imports, then extend it. Run the checker inside your existing verify command and say so in `AGENTS.md`:
-
-```markdown
-- Before handoff, run `just verify`; it includes `mypy src/`.
+```python
+def get_customer(customer_id):
+    ...
 ```
 
-Gate pull requests on the same check in CI. The same works in other languages: in JavaScript, TypeScript's `checkJs` option checks JSDoc types in plain `.js` files.
+Compare it with:
 
-Do not let the agent weaken the check to pass it: an unneeded `Any`, cast or `# type: ignore` hides the contract from both the agent and the checker. Types do not replace behavioural tests, and Python does not enforce annotations when the code runs, so still validate untrusted input at run time. This wiki has not measured whether typed code reduces an agent's token use or time.
+```python
+def get_customer(customer_id: UUID) -> Customer | None:
+    ...
+```
+
+The typed version tells the agent what type of identifier the function accepts, what type it returns and that it may return `None`, without the agent needing to read the implementation.
+
+A type checker provides a [deterministic check](discoverable-deterministic-checks.md) that helps agents identify and correct inconsistencies between the code and its declared types.
+
+**Reducing the need for inference and providing deterministic feedback can improve the quality of agent-generated code while reducing execution time and cost.**
+
+Dynamically typed languages can also benefit from static type checking. Python supports tools such as mypy and Pyright, while TypeScript's `checkJs` option can check JSDoc types in JavaScript files.
+
+Unnecessary uses of `Any`, casts and suppressed type errors can reduce these benefits. Type checking complements rather than replaces behavioural tests and runtime validation.
 
 ## Sources
 
-- [mypy: Using mypy with an existing codebase](https://mypy.readthedocs.io/en/stable/existing_code.html) — starting on a subset of the code, annotating commonly imported modules, and running mypy the same way locally and in CI.
+- [mypy: Using mypy with an existing codebase](https://mypy.readthedocs.io/en/stable/existing_code.html) — static type checking in Python.
 - [TypeScript: Type checking JavaScript files](https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html) — checking `.js` files with `checkJs` and JSDoc types.

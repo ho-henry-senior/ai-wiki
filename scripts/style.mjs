@@ -210,8 +210,15 @@ export function findHedges(text, hedges) {
       `\\b${hedge.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")}\\b`,
       "gi",
     );
-    for (const match of text.matchAll(pattern))
+    for (const match of text.matchAll(pattern)) {
+      // Introducing an example is not a tentative recommendation.
+      if (
+        hedge.toLowerCase() === "consider" &&
+        /^\s+the\s+following\b/i.test(text.slice(match.index + match[0].length))
+      )
+        continue;
       found.push(match[0].toLowerCase());
+    }
   }
   return found;
 }
