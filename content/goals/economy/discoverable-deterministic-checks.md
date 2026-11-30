@@ -17,7 +17,7 @@ Static analysis, linters, type checks, and tests give the same answer every time
 
 Make the checks discoverable through the repository's existing command interface. Provide a focused command for testing one file or case, and a full verification command to run before handoff. Add a task runner such as Just only when existing commands are scattered or hard to invoke.
 
-A type check is also repository context: the annotations tell the agent what code accepts and returns before the checker runs. See [state contracts in the code](agent-ready-repository-context.md#state-contracts-in-the-code).
+A type check is also repository context: the annotations tell the agent what code accepts and returns before the checker runs. See [types help agents](types-help-agents.md).
 
 On the next task, check whether the agent uses a focused command while editing and runs the full gate before handoff.
 

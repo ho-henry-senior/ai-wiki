@@ -21,7 +21,7 @@ Do not try to document everything first: you cannot predict which facts an agent
 
 1. **Note the wrong assumption or repeated question.** For example, Copilot used floating-point numbers for money.
 2. **Find the smallest source of truth** that would have prevented it: a rule, a decision, or a contract.
-3. **Put it where it belongs.** A one-line rule goes in `AGENTS.md` or a [path-specific instructions file](repository-instructions.md#add-rules-for-one-part-of-the-codebase); a decision goes in an ADR; a contract stays where it is defined, [stated in the code](../economy/agent-ready-repository-context.md#state-contracts-in-the-code) where the language allows.
+3. **Put it where it belongs.** A one-line rule goes in `AGENTS.md` or a [path-specific instructions file](repository-instructions.md#add-rules-for-one-part-of-the-codebase); a decision goes in an ADR; a contract stays where it is defined, [stated in the code as types](../economy/types-help-agents.md) where the language allows.
 4. **Link it** from `AGENTS.md`, saying when to read it.
 
 ## Record decisions in ADRs

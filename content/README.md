@@ -54,6 +54,7 @@ Pages are listed here by their section on the website, which their `lane` front 
 - [Set up a repository for agents](goals/alignment/agent-facing-repository-structure.md) — where agent instructions, skills and commands belong, with a diagram connecting them to tests and CI.
   - [Write repository instructions in AGENTS.md](goals/alignment/repository-instructions.md) — what to put in it, which Copilot features and other agents read it, and how to fill Copilot's gaps.
   - [Repository context for coding agents](goals/alignment/repository-context-for-agents.md) — write down the facts an agent got wrong, near the code they concern.
+  - [Types help agents](goals/economy/types-help-agents.md) — state what code accepts and returns as types, and check them in the verify command.
   - [Enable agents to run repository commands](goals/alignment/agent-tool-delegation.md) — list commands in `AGENTS.md`, and set up the Copilot cloud agent to run them.
   - [Give agents a command interface with Just](goals/economy/justfile-agent-workflows.md) — advertise recipes, run single tests, compose checks, and define handoff gates.
 
