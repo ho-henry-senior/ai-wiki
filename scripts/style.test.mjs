@@ -83,6 +83,19 @@ test("finds hedge words, including multi-word ones, by whole word", () => {
   assert.deepEqual(found.sort(), ["useful", "where  practical"].sort());
 });
 
+test("allows consider when introducing an example, but flags tentative advice", () => {
+  assert.deepEqual(
+    findHedges("Consider the following Python function:", ["consider"]),
+    [],
+  );
+  assert.deepEqual(
+    findHedges("Consider adding types. Consider the following example:", [
+      "consider",
+    ]),
+    ["consider"],
+  );
+});
+
 test("finds repeated sentences across pages but not pointers or overviews", () => {
   const repeated =
     "Restrict credentials, filesystem paths, network destinations, and tool permissions for every agent run.";
