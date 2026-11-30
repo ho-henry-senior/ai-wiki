@@ -36,7 +36,7 @@ Start with those boundaries, not the whole codebase. Get the checker passing on 
 - Before handoff, run `just verify`; it includes `mypy src/`.
 ```
 
-Run the same command in a GitHub Actions workflow, so it gates every pull request, whoever wrote it. The principle is not specific to Python: with `checkJs`, TypeScript checks JSDoc types in plain `.js` files.
+Gate pull requests on the same check in CI. The principle is not specific to Python: with `checkJs`, TypeScript checks JSDoc types in plain `.js` files.
 
 Do not let the agent weaken the check to pass it: an unneeded `Any`, cast or `# type: ignore` hides the contract from both the agent and the checker. Types do not replace behavioural tests, and Python does not enforce annotations when the code runs, so still validate untrusted input at run time. This wiki has not measured whether typed code reduces an agent's token use or time.
 
