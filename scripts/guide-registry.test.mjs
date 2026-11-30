@@ -126,7 +126,7 @@ test("An unnumbered ordered Guide keeps Previous/Next without chapter numbers", 
   assert.equal(repository.ordered, true);
   assert.equal(repository.numbered, false);
   assert.equal(repository.previous.url, "/pages/repository-instructions/");
-  assert.equal(repository.next.url, "/pages/agent-tool-delegation/");
+  assert.equal(repository.next.url, "/pages/types-help-agents/");
   assert.equal(guideNavigation("/pages/model-requests-and-responses/").numbered, true);
 });
 

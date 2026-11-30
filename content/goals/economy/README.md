@@ -21,6 +21,7 @@ Stop the agent discovering or guessing what you could tell it. Without repositor
 Once the agent has repository context and discoverable commands, there are other ways to improve economy:
 
 - **Manage session context.** Long sessions can carry growing amounts of context. In Copilot CLI, `/context` shows what the next request carries and `/compact` summarises it. See [Session history and active context](../../concepts/session-history-vs-context.md).
+- **State what code accepts and returns as types.** A type checker then tells the agent when a change breaks one. See [Types help agents](types-help-agents.md).
 - **Choose a cost-effective model.** Model selection is a major cost lever. See [Choose a model and control cost](choose-a-model-and-control-cost.md).
 - **Reuse procedures where worthwhile.** See the [Skills guide](useful-skills.md) for repeatable procedures and [Agent roles](../../concepts/skills-profiles-and-tools.md) for specialist responsibilities. Add customisation only when it pays off.
 

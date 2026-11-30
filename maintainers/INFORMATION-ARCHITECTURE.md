@@ -114,9 +114,9 @@ A Guide can gather pages whose **primary purposes differ**: ordered chapters who
 
 - **How agent roles use skills** — Guides lane; second Agent roles chapter.
 
-- **Set up a repository for agents** — Guides lane; ordered but unnumbered entry, the repository-layout map, followed by its four resources.
+- **Set up a repository for agents** — Guides lane; ordered but unnumbered entry, the repository-layout map, followed by its five resources.
 
-- **Write repository instructions in AGENTS.md, Repository context for coding agents, Enable agents to run repository commands, Give agents a command interface with Just** — Guides lane; members of Set up a repository for agents, with Previous/Next but no chapter numbers.
+- **Write repository instructions in AGENTS.md, Repository context for coding agents, Types help agents, Enable agents to run repository commands, Give agents a command interface with Just** — Guides lane; members of Set up a repository for agents, with Previous/Next but no chapter numbers.
 
 - **Define, steer, and verify a task** — Guides lane; ordered but unnumbered entry for the task cycle that the Alignment goal explains, followed by three chapters: Agree on the problem; Turn the specification into issues; Hand off an issue and steer the implementation. The Alignment routing pages for requirements discovery and scope were folded into the first chapter ([#213](https://github.com/ho-henry-senior/ai-wiki/issues/213)).
 

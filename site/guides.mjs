@@ -89,6 +89,7 @@ export const readingRoutes = {
     parts: [
       { title: "Write repository instructions in AGENTS.md", url: "/pages/repository-instructions/" },
       { title: "Repository context for coding agents", url: "/pages/repository-context-for-agents/" },
+      { title: "Types help agents", url: "/pages/types-help-agents/" },
       { title: "Enable agents to run repository commands", url: "/pages/agent-tool-delegation/" },
       { title: "Give agents a command interface with Just", url: "/pages/justfile-agent-workflows/" },
     ],
