@@ -17,4 +17,9 @@ The maintainer chooses the sources. To add one, add a row here and add its domai
 
 **Not yet read:** Lauren Tan, whom the maintainer follows. No feed or site to read has been chosen, and her current role must be checked from her own pages before any record names it. X posts are out of scope: the watch does not scrape X or monitor accounts.
 
+**Followed by hand:** sources with no feed, which the maintainer checks occasionally instead ([#297](https://github.com/ho-henry-senior/ai-wiki/issues/297)).
+
+- **Defra GitHub Copilot guide**, organisation: a UK government department's practical guidance for its developers on Copilot, instructions, custom agents, skills and testing. At `https://defra.github.io/software-development-standards/guides/github_copilot/`; changes are visible in the [repository's commits](https://github.com/DEFRA/software-development-standards/commits/main).
+- **Defra AI config examples**, organisation: shared Copilot agents, instructions, prompts and skills that encode Defra's standards. At `https://defra.github.io/defra-ai-config-examples/`. The site states the Open Government Licence v3.0, but its repository has no licence file, so check each file's terms before reusing it.
+
 The vendors are primary sources for their own products, but they also promote them; the research sources and Simon Willison balance a list that otherwise leans towards enthusiasm.
