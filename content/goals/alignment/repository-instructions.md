@@ -87,8 +87,9 @@ You don't need a tool-specific file for these agents unless you have rules only 
 
 ## Things to know
 
-- **Code review reads the PR's own branch.** Copilot code review uses the instruction files from the pull request's head branch, not the base branch. A PR can therefore change the rules used to review it. Protect `AGENTS.md`, `.github/copilot-instructions.md`, and `.github/instructions/` with `CODEOWNERS` so changes to them need human review.
-- **Check what the CLI loaded.** In Copilot CLI, run `/instructions` to see the files the session found and to turn them on or off. Edits don't reach a running session: restart with `copilot --continue` or start a new one with `/new`.
+- **Code review reads the PR's own branch.** Copilot code review uses the instruction files from the pull request's head branch, not the base branch. A PR can therefore change the rules used to review it. Protect `AGENTS.md`, `.github/copilot-instructions.md`, and `.github/instructions/` with `CODEOWNERS` so changes to them need human review. It also means you can see a rule change's effect on review in the PR that makes it, before merging.
+- **Check what was loaded.** In Copilot CLI, run `/instructions` to see the files the session found and to turn them on or off. Edits don't reach a running session: restart with `copilot --continue` or start a new one with `/new`. In VS Code chat, expand the response's **References** to see whether an instructions file was included. That shows the file was loaded, not that the agent followed it, so still check the changes.
+- **Prune the file as you go.** When you correct the same thing twice, add a rule; see [repository context](repository-context-for-agents.md). Remove rules that are obsolete or contradicted by newer ones. Every rule costs context on each task, and rules that disagree give unpredictable results.
 - **Keep must-have rules in the file itself.** Copilot CLI loads `@docs/testing.md` from `AGENTS.md` immediately, but other features may not expand these references.
 - **Instructions guide; they don't enforce.** "Never push to `main`" asks the agent to behave. Branch protection or a denied tool stops it. See [instructions and enforced controls](../../concepts/instructions-vs-controls.md).
 
@@ -106,6 +107,8 @@ This wiki's own [AGENTS.md](../../../AGENTS.md) is a working example. For a cont
 - [GitHub Docs: Add repository instructions in your IDE](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide)
 - [GitHub Changelog: Copilot code review reads AGENTS.md (18 June 2026)](https://github.blog/changelog/2026-06-18-copilot-code-review-agents-md-support-and-ui-improvements)
 - [GitHub Changelog: Copilot code review reads instructions from the head branch (17 July 2026)](https://github.blog/changelog/2026-07-17-copilot-code-review-customization-and-configurability-improvements/)
+- [VS Code docs: Use custom instructions in VS Code](https://code.visualstudio.com/docs/copilot/customization/custom-instructions)
+- [Defra: GitHub Copilot guide, maintaining instructions](https://defra.github.io/software-development-standards/guides/github_copilot/#maintaining-them)
 - [Claude Code docs: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 - [AGENTS.md compatibility list](https://www.mintlify.com/agentsmd/agents.md/compatibility/overview)
 - [AGENTS.md convention](https://github.com/agentsmd/agents.md)

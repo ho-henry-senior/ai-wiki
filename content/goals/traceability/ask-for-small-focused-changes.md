@@ -27,7 +27,13 @@ Agents tend to add more than you asked for: a refactor nearby, an extra option, 
 
 ## Ask for tests that matter
 
-Ask for tests that show each acceptance criterion is met, by checking a result someone could observe, and have the agent say which criteria each test covers. Some criteria need several checks; one integration test may cover several criteria. Tell it not to add tests that only restate the code, such as checking that a function returns a string, or mocking everything the code calls. Fewer tests that each check something real are easier to judge than many that don't. For how to read the tests it writes, see [verify the result](../alignment/hand-off-and-steer.md#verify-the-result).
+Ask for tests that show each acceptance criterion is met, by checking a result someone could observe, and have the agent say which criteria each test covers. Some criteria need several checks; one integration test may cover several criteria. Tell it not to add tests that only restate the code, such as checking that a function returns a string, or mocking everything the code calls. Fewer tests that each check something real are easier to judge than many that don't. Don't ask for a coverage percentage: tests written only to raise the number prove little and still have to be maintained.
+
+Tell it never to weaken or delete an assertion to make a failing test pass. A failing test may be reporting a real regression, so the agent should explain the failure instead. A rule like this applies to every task, so it can go in `AGENTS.md`:
+
+> Never weaken or delete an assertion to make a test pass. If a test fails, explain why and ask before changing it.
+
+For how to read the tests it writes, see [verify the result](../alignment/hand-off-and-steer.md#verify-the-result).
 
 ## Tell it when to stop and ask
 
@@ -47,3 +53,7 @@ At the end, ask the agent to say:
 - any decisions it made that you should know about.
 
 This is the agent's account, not evidence in itself: check it against the diff and the checks. Next, [identify the risks in the change](identify-risks-in-a-change.md).
+
+## Sources
+
+- [Defra: GitHub Copilot guide, supporting testing](https://defra.github.io/software-development-standards/guides/github_copilot/#supporting-testing)
