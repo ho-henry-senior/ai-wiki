@@ -258,6 +258,12 @@
   overflow-wrap: anywhere;
 }
 
+// Inline code breaks only when a token cannot fit its line. `break-word`
+// leaves table column widths alone, so wide tables still scroll instead.
+.app-code--inline {
+  overflow-wrap: break-word;
+}
+
 // A group's Guides on the Guides landing page, set in beneath the group.
 .app-guide-group {
   margin-top: govuk.govuk-spacing(3);
