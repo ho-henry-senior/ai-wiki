@@ -49,7 +49,7 @@ One AI Credit is US$0.01. Prices below are US dollars per million tokens at the 
 
 Gemini 3.8 Flash's promotional price ends 31 December 2026. Cache writes may incur additional charges. Long-context rates apply to some models, including Haiku 5.5 above 100,000 tokens and GPT-6.1 Sol above 272,000. Cache lifetime is one hour of inactivity for most models and 24 hours for OpenAI models.
 
-Copilot Auto selects a model and receives a 10% model-cost discount on paid plans in supported surfaces. Free and Student plans have Auto only. Copilot Fusion offers Standard, High and Max effort levels; check availability and pricing in your client.
+Copilot Auto selects a model and receives a 10% model-cost discount on paid plans in supported surfaces. Free and Student plans have Auto only. Copilot Fusion offers Standard, High and Max effort levels; check availability and pricing in your client. Through 31 December 2026, paid plans receive a 30% discount on model costs when using Fusion, so compare Fusion costs after that date before relying on the current rate.
 
 | Plan       | Price per month | AI Credits per month   |
 | ---------- | --------------- | ---------------------- |
